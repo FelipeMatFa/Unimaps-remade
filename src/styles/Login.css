@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap');
+
+:root{
+  --paper: #F6F1E6;
+  --paper-2: #EFE7D3;
+  --card: #FFFDF8;
+  --ink: #1C1F2E;
+  --ink-soft: #565A6E;
+  --indigo: #33417A;
+  --indigo-deep: #232B52;
+  --amber: #E5A138;
+  --amber-deep: #C87F1F;
+  --sage: #74876A;
+  --line: #DDD1B2;
+
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+
+  --radius-lg: 28px;
+  --shadow-card: 0 1px 2px rgba(28,31,46,.04), 0 8px 24px -12px rgba(28,31,46,.18);
+}
+
+*{ margin: 0; padding: 0; box-sizing: border-box; }
+
+.auth-page{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vh, 36px);
+  padding: clamp(20px, 4vw, 48px);
+  background: var(--paper);
+  font-family: var(--sans);
+  color: var(--ink);
+}
+
+.auth-brand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin-left: clamp(4px, 3vw, 24px);
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+}
+.auth-brand img{ height: 30px; }
+.auth-brand span{ font-family: var(--serif); font-weight: 600; font-size: 19px; }
+
+.div-login{
+  width: 100%;
+  max-width: 1000px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.div-login_boas-vindas{
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(to bottom, transparent, transparent 37px, rgba(246,241,230,.08) 37px, rgba(246,241,230,.08) 38px),
+    var(--indigo-deep);
+  color: var(--paper);
+  padding: clamp(36px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  height: auto;
+}
+
+.div-login_boas-vindas .eyebrow{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.div-login_boas-vindas .eyebrow::before{
+  content: "";
+  width: 16px;
+  height: 1px;
+  background: var(--amber);
+}
+
+#texto-boas-vindas{
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.6vw, 38px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--paper);
+  width: auto;
+}
+
+#texto-mensagem{
+  font-family: var(--sans);
+  font-size: 15px;
+  color: #C9CDE0;
+  line-height: 1.6;
+  width: auto;
+  max-width: 32ch;
+}
+
+.div-login_boas-vindas .chips{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.div-login_boas-vindas .chips span{
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--paper);
+  border: 1px solid rgba(246,241,230,.3);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+@media screen and (max-width: 860px){
+  .div-login{ grid-template-columns: 1fr; }
+  .div-login_boas-vindas{ display: none; }
+}
